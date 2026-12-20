@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-feira-bg: #eef3f1;
+  --color-feira-surface: #ffffff;
+  --color-feira-ink: #13202a;
+  --color-feira-muted: #64717b;
+  --color-feira-navy: #112437;
+  --color-feira-navy-hover: #1b3650;
+  --color-feira-gold: #c7922e;
+  --color-feira-green: #15936b;
+  --color-feira-blue: #2870bd;
+  --color-feira-amber: #b96f1b;
+  --color-feira-red: #d93f3c;
+  --color-feira-border: #d5dedb;
+  --color-feira-border-subtle: #e3eae7;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-feira-bg);
+    color: var(--color-feira-ink);
+  }
+
+  button,
+  [role="tab"],
+  select,
+  input,
+  textarea {
+    font-family: inherit;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-feira-blue);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth hairline scrollbars for dense operational tables */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1ccc8;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9aa8a3;
+}
+
+/* Compositor-only demo animations (respect prefers-reduced-motion below) */
+@keyframes feira-scan-beam {
+  0% {
+    transform: translateY(-10%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  88% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(1080%);
+    opacity: 0;
+  }
+}
+
+@keyframes feira-radar-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+@keyframes feira-route-flow {
+  from {
+    stroke-dashoffset: 22;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes feira-callout-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes feira-reticle-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.animate-scan-beam {
+  animation: feira-scan-beam 3.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-radar-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: feira-radar-ring 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-route-flow {
+  animation: feira-route-flow 1.4s linear infinite;
+}
+
+.animate-callout-in {
+  animation: feira-callout-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-reticle-breathe {
+  animation: feira-reticle-breathe 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
